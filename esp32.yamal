@@ -6,8 +6,7 @@ wifi:
   ssid: hom197
   password:qwerty12345
 
-# Увімкнення API для Home Assistant
-api:
+  webserver:
 
 # Увімкнення оновлень по повітрю
 ota:
