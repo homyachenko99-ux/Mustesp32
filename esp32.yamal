@@ -3,8 +3,8 @@
   board: esp32dev
 
 wifi:
-  ssid: "YOUR_WIFI_SSID"
-  password: "YOUR_WIFI_PASSWORD"
+  ssid: hom197
+  password:qwerty12345
 
 # Увімкнення API для Home Assistant
 api:
@@ -17,8 +17,9 @@ logger:
 
 uart:
   id: uart_modbus
-  tx_pin: GPIO17
-  rx_pin: GPIO16
+  tx_pin: GPIO18
+  rx_pin: GPIO19
+  rts_pin: GPIO21
   baud_rate: 19200
   stop_bits: 1
 
