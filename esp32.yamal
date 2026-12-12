@@ -1,0 +1,139 @@
+  name: must-inverter
+  platform: ESP32
+  board: esp32dev
+
+wifi:
+  ssid: "YOUR_WIFI_SSID"
+  password: "YOUR_WIFI_PASSWORD"
+
+# Увімкнення API для Home Assistant
+api:
+
+# Увімкнення оновлень по повітрю
+ota:
+  safe_mode: true
+
+logger:
+
+uart:
+  id: uart_modbus
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 19200
+  stop_bits: 1
+
+modbus:
+  id: modbus_must
+  uart_id: uart_modbus
+  send_wait_time: 200ms
+
+modbus_controller:
+  - id: must_inverter
+    address: 0x04
+    modbus_id: modbus_must
+    setup_priority: -10
+    update_interval: 5s
+
+    sensor:
+      # Блок інвертора (252xx)
+      - name: "Inverter Status"
+        address: 25201
+        input_type: HOLDING
+        accuracy_decimals: 0
+      - name: "Battery Voltage"
+        address: 25205
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "V"
+        device_class: voltage
+      - name: "Inverter Output Voltage"
+        address: 25206
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "V"
+        device_class: voltage
+      - name: "Grid Voltage"
+        address: 25207
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "V"
+        device_class: voltage
+      - name: "Bus Voltage"
+        address: 25208
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "V"
+        device_class: voltage
+      - name: "Inverter Power"
+        address: 25213
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "W"
+        device_class: power
+      - name: "Grid Power"
+        address: 25214
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "W"
+        device_class: power
+      - name: "Load Power"
+        address: 25215
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "W"
+        device_class: power
+      - name: "Load Percentage"
+        address: 25216
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "%"
+      - name: "Battery Power"
+        address: 25273
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "W"
+        device_class: power
+      - name: "Battery Current"
+        address: 25274
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "A"
+        device_class: current
+
+      # Блок MPPT / сонячних панелей (152xx)
+      - name: "PV Charger Workstate"
+        address: 15201
+        input_type: HOLDING
+        accuracy_decimals: 0
+      - name: "PV Voltage"
+        address: 15205
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "V"
+        device_class: voltage
+      - name: "PV Current"
+        address: 15207
+        input_type: HOLDING
+        filters:
+          - multiply: 0.1
+        accuracy_decimals: 1
+        unit_of_measurement: "A"
+        device_class: current
+      - name: "PV Power"
+        address: 15208
+        input_type: HOLDING
+        accuracy_decimals: 0
+        unit_of_measurement: "W"
+        device_class: power
